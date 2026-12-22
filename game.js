@@ -27,6 +27,7 @@ class Game {
         this.totalAssets = 205;
 
         this.intervalId = null;
+        this.fps = 30;
 
         this.decodedReplayCode = null;
 
@@ -70,8 +71,6 @@ class Game {
             this.assetsLoadedCount++;
         });
 
-        const fps = 30;
-        const frameDuration = 1000 / fps;
         let lastFrameTime = performance.now();
 
         if (this.intervalId !== null) {
@@ -81,7 +80,7 @@ class Game {
         this.intervalId = setInterval(() => {
             const now = performance.now();
             const delta = now - lastFrameTime;
-            if (delta >= frameDuration - 1) {
+            if (delta >= 1000 / this.fps - 1) {
                 lastFrameTime = now;
 
                 if (this.gameState === "LOADING") {
@@ -92,6 +91,13 @@ class Game {
                 }
             }
         }, 1);
+    }
+
+    setFPS(fps) {
+        const value = Number(fps);
+        if (!Number.isFinite(value) || value < 1 || value > 240) return false;
+        this.fps = value;
+        return true;
     }
 
     checkLoadStatus() {
@@ -140,10 +146,10 @@ class Game {
         if (this.keys['KeyA'] || this.keys['ArrowLeft'] || this.keys['KeyJ']) {
             keys += 'A';
         }
-        if (this.keys['KeyS'] || this.keys['ArrowDown'] || this.keys['KeyK']) {
+        if (this.keys['KeyS'] || this.keys['ArrowDown'] || this.keys['KeyK'] || this.keys['KeyX']) {
             keys += 'S';
         }
-        if (this.keys['KeyW'] || this.keys['ArrowUp'] || this.keys['KeyI']) {
+        if (this.keys['KeyW'] || this.keys['ArrowUp'] || this.keys['KeyI'] || this.keys['Space'] || this.keys["KeyZ"]) {
             keys += 'W';
         }
 
